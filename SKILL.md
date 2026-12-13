@@ -1,5 +1,5 @@
 ---
-name: worth-it-job-analysis
+name: job-risky-analysis
 description: |
   求职者尽调分析工具——"值得去吗？应聘价值分析"。专供求职者使用：用户只需报出一家公司名称（或多家公司名），
   即可自动从公开渠道抓取雇主口碑、经营状态、盈利能力、行业趋势与风险事件，并按固定 12 板块结构输出一份
@@ -8,9 +8,23 @@ description: |
   「帮我看看XX公司」或直接报公司名并想评估是否值得入职时触发。关键词：值得去吗、应聘价值分析、求职尽调、
   雇主口碑、值不值得去、公司分析、稳定性、晋升、薪资待遇。
   用户一次询问超过 3 家公司时，须主动询问是否需要做横向对比分析报告。
+display_name: Job Risky Analysis — 求职风险评估
+display_name_en: Job Risky Analysis
+description_zh: 求职者尽调分析工具。输入公司名，自动从公开渠道抓取雇主口碑、经营数据、行业趋势与风险事件，按 12 板块结构输出应聘价值风险分析报告（HTML），给出分岗位决策建议。支持求职者画像输入和多家公司横向对比。
+description_en: A job seeker due diligence tool. Enter a company name to automatically gather employer reviews, financial data, industry trends, and risk events from public sources, then generate a 12-section job application risk analysis report in HTML with per-role decision advice. Supports job seeker profile input and multi-company comparison.
+version: 2.0.0
+author: yfrancescal26
+examples_zh:
+  - "分析一下BYD"
+  - "这家公司值不值得去"
+  - "对比XX和XX两家公司"
+examples_en:
+  - "Analyze BYD"
+  - "Is this company worth joining?"
+  - "Compare company A, B, C and D"
 ---
 
-# 值得去吗？应聘价值分析
+# Job Risky Analysis — 求职风险评估
 
 > 目标：求职者只需报出公司名，即可获得一份「这家公司值不值得加入」的求职视角尽调报告。
 > 从雇主口碑、经营状态、盈利能力三个层面，结合稳定性、晋升机会、薪资待遇、工作地点、行业趋势五个求职维度，给出分岗位的决策建议。

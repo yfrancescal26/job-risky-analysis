@@ -1,6 +1,6 @@
 # 单公司报告撰写规范（12 板块）
 
-> 本文件是「值得去吗？应聘价值分析」单公司报告的逐板块撰写标准。报告输出为 HTML，套用 `assets/report-template.html` 的样式。
+> 本文件是「Job Risky Analysis — 求职风险评估」单公司报告的逐板块撰写标准。报告输出为 HTML，套用 `assets/report-template.html` 的样式。
 
 ## 全局原则
 

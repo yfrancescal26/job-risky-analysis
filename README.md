@@ -1,9 +1,9 @@
-# worth-it-job-analysis
+# job-risky-analysis
 
 <p align="center">
-  <strong>求职者尽调分析工具——"值得去吗？应聘价值分析"</strong>
+  <strong>Job Risky Analysis — 求职风险评估</strong>
   <br>
-  A CodeBuddy / AI Coding Assistant Skill for job seekers
+  A CodeBuddy / WorkBuddy Skill for job seekers
 </p>
 
 ---
@@ -57,8 +57,8 @@ A CodeBuddy Skill that helps job seekers evaluate whether a company is worth joi
 
 ```bash
 # 用户级技能（所有项目可用）
-git clone https://github.com/yfrancescal26/worth-it-job-analysis.git
-cp -r worth-it-job-analysis ~/.codebuddy/skills/
+git clone https://github.com/yfrancescal26/job-risky-analysis.git
+cp -r job-risky-analysis ~/.codebuddy/skills/
 ```
 
 ## 使用方法 / Usage
@@ -80,7 +80,7 @@ cp -r worth-it-job-analysis ~/.codebuddy/skills/
 ## 技能结构 / Skill Structure
 
 ```
-worth-it-job-analysis/
+job-risky-analysis/
 ├── SKILL.md                              # 技能主文件（工作流 + 规则）
 ├── references/
 │   ├── report-blueprint.md               # 12 板块撰写规范 + 评分锚点 + 数据源
