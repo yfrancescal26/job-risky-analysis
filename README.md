@@ -66,7 +66,7 @@ cp -r worth-it-job-analysis ~/.codebuddy/skills/
 安装后，在 CodeBuddy 对话中直接报公司名即可触发：
 
 ```
-分析一下比亚迪
+分析一下XXX
 这家公司值不值得去
 帮我看看 XX 公司
 ```
@@ -74,7 +74,7 @@ cp -r worth-it-job-analysis ~/.codebuddy/skills/
 多家公司对比：
 
 ```
-对比大华、奥克斯、安克创新、吉利汽车
+对比A、B、C、D
 ```
 
 ## 技能结构 / Skill Structure
