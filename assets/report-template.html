@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{公司名} · 求职视角深度分析报告</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1f2937; --sub:#6b7280;
+    --brand:#0f4c81; --brand2:#2f7fc1; --line:#e5e7eb;
+    --good:#16a34a; --warn:#d97706; --bad:#dc2626; --info:#4f46e5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 20px 80px;}
+  header.hero{background:linear-gradient(135deg,#0f4c81 0%,#2f7fc1 60%,#4a9bd9 100%); color:#fff; padding:44px 0 36px; margin-bottom:26px;}
+  header.hero .wrap{padding-bottom:0;}
+  .kicker{font-size:13px; letter-spacing:2px; opacity:.85; text-transform:uppercase;}
+  h1{font-size:30px; font-weight:800; margin:8px 0 6px;}
+  .subtitle{font-size:15px; opacity:.94; max-width:760px;}
+  .meta{font-size:12.5px; opacity:.82; margin-top:14px; border-top:1px solid rgba(255,255,255,.25); padding-top:12px;}
+  .grid{display:grid; gap:16px;}
+  .cols-2{grid-template-columns:1fr 1fr;}
+  .cols-3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:760px){.cols-2,.cols-3{grid-template-columns:1fr;}}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; box-shadow:0 1px 2px rgba(0,0,0,.03); margin-bottom:16px;}
+  .card h2{font-size:19px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:9px;}
+  .card h2 .tag{font-size:11px; font-weight:600; color:#fff; padding:2px 9px; border-radius:20px; background:var(--brand2);}
+  h3{font-size:15.5px; font-weight:700; margin:20px 0 8px; color:var(--brand);}
+  p{margin:8px 0;}
+  ul,ol{margin:8px 0 8px 22px;}
+  li{margin:5px 0;}
+  .verdict{background:linear-gradient(135deg,#f0f6ff,#f7fbff); border:1px solid #cfe2f7; border-radius:14px; padding:20px 24px; margin-bottom:18px;}
+  .verdict h2{color:var(--brand); font-size:18px; margin-bottom:8px;}
+  .verdict .big{font-size:16px; font-weight:700; color:var(--brand);}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px;}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#f0f4f9; font-weight:700; color:#1f3a5f;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .up{color:var(--bad); font-weight:600;}
+  .down{color:var(--good); font-weight:600;}
+  .bad{color:var(--bad); font-weight:700;}
+  .good{color:var(--good); font-weight:700;}
+  .warn{color:var(--warn); font-weight:700;}
+  .pill{display:inline-block; padding:1px 9px; border-radius:12px; font-size:12px; font-weight:600; margin:2px 3px 2px 0;}
+  .pill.red{background:#fdecec; color:#c02020;}
+  .pill.green{background:#e9f7ee; color:#15803d;}
+  .pill.orange{background:#fdf3e3; color:#b45309;}
+  .pill.blue{background:#eaf1fb; color:#1d4ed8;}
+  .score-row{display:flex; align-items:center; gap:12px; margin:10px 0;}
+  .score-row .label{width:110px; font-weight:600; flex-shrink:0;}
+  .bar{flex:1; height:12px; background:#eef1f5; border-radius:8px; overflow:hidden;}
+  .bar i{display:block; height:100%; border-radius:8px;}
+  .score-row .num{width:90px; text-align:right; font-weight:700; font-size:13px; flex-shrink:0;}
+  .refs{font-size:12.5px; color:var(--sub);}
+  .refs ol{margin-left:18px;}
+  .refs li{margin:6px 0; word-break:break-all;}
+  a{color:var(--brand2); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .note{background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 16px; font-size:13.5px; margin:12px 0;}
+  .note b{color:#92400e;}
+  .kpi{text-align:center; padding:14px 10px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--brand);}
+  .kpi .l{font-size:12.5px; color:var(--sub); margin-top:3px;}
+  .divider{height:1px; background:var(--line); margin:18px 0;}
+  .toc{font-size:13.5px;}
+  .toc a{margin-right:14px; display:inline-block; margin-bottom:6px;}
+  .foot{font-size:12px; color:#9ca3af; margin-top:30px; text-align:center;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Job Seeker Due Diligence · 求职尽调</div>
+    <h1>{公司名}：一份值得加入吗？</h1>
+    <div class="subtitle">从雇主口碑、经营状态、盈利能力三个层面，结合业务/团队稳定性、晋升、薪资、地点与行业趋势，做一次求职视角的深度体检。</div>
+    <div class="meta">数据截至 {YYYY 年 M 月} · 信息来源：{列出来源渠道} · 本报告仅作为求职参考信息，不构成投资或入职建议</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 板块1 结论速览 -->
+  <div class="verdict">
+    <h2>🔎 一句话结论</h2>
+    <p class="big">{一句话结论，带判断，含关键风险数据}</p>
+    <p style="margin-top:10px;">建议：{哪些岗位可考虑/哪些需三思，一句话画像}</p>
+  </div>
+
+  <!-- 目录 -->
+  <div class="card toc">
+    <b>目录</b>　
+    <a href="#s1">1 公司基本面</a>
+    <a href="#s2">2 经营状态</a>
+    <a href="#s3">3 盈利能力</a>
+    <a href="#s4">4 雇主口碑</a>
+    <a href="#s5">5 稳定性</a>
+    <a href="#s6">6 晋升机会</a>
+    <a href="#s7">7 薪资待遇</a>
+    <a href="#s8">8 工作地点</a>
+    <a href="#s9">9 行业趋势</a>
+    <a href="#s10">10 综合评分</a>
+    <a href="#s11">11 求职建议</a>
+    <a href="#s12">12 数源链接</a>
+  </div>
+
+  <!-- 板块2 公司基本面 -->
+  <div class="card" id="s1">
+    <h2>1 · 公司基本面 <span class="tag">认识这家公司</span></h2>
+    <div class="grid cols-3">
+      <div class="kpi"><div class="v">{创立年份}</div><div class="l">创立于{城市}</div></div>
+      <div class="kpi"><div class="v">{营收}</div><div class="l">{营收口径说明}</div></div>
+      <div class="kpi"><div class="v">{员工数}</div><div class="l">员工总数</div></div>
+    </div>
+    <ul>
+      <li><b>股权结构</b>：{创始人/家族/持股}</li>
+      <li><b>产业版图</b>：{主业+多元}</li>
+      <li><b>上市情况</b>：{代码/时间/市值}</li>
+      <li><b>行业地位</b>：{份额/排名}</li>
+      <li><b>战略目标</b>：{目标}</li>
+    </ul>
+    <div class="note"><b>关键点：</b>{应聘主体≠集团时的提醒，或单一业务风险}</div>
+  </div>
+
+  <!-- 板块3 经营状态 -->
+  <div class="card" id="s2">
+    <h2>2 · 经营状态 <span class="tag">{状态标签}</span></h2>
+    <h3>营收与利润</h3>
+    <table>
+      <tr><th>指标</th><th>{年1}</th><th>{年2}</th><th>{年3}</th><th>{年4}</th><th>{最新期}</th></tr>
+      <tr><td>营业收入（亿元）</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>营收同比</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>归母净利润（亿元）</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>净利同比</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <ul>
+      <li><b>{经营要点1}</b>：{说明}</li>
+      <li><b>{经营要点2}</b>：{说明}</li>
+      <li><b>{经营要点3}</b>：{说明}</li>
+    </ul>
+  </div>
+
+  <!-- 板块4 盈利能力 -->
+  <div class="card" id="s3">
+    <h2>3 · 盈利能力 <span class="tag">{盈利标签}</span></h2>
+    <div class="grid cols-3">
+      <div class="kpi"><div class="v">{毛利率}</div><div class="l">{毛利率说明}</div></div>
+      <div class="kpi"><div class="v">{净利率}</div><div class="l">{净利率说明}</div></div>
+      <div class="kpi"><div class="v">{负债率/现金流}</div><div class="l">{说明}</div></div>
+    </div>
+    <ul>
+      <li><b>{盈利要点1}</b>：{说明}</li>
+      <li><b>{盈利要点2}</b>：{说明}</li>
+      <li><b>{盈利要点3}</b>：{说明}</li>
+    </ul>
+    <div class="note"><b>给求职者的含义：</b>{盈利变化对涨薪/奖金/研发资源/内部压力的传导}</div>
+  </div>
+
+  <!-- 板块5 雇主口碑 -->
+  <div class="card" id="s4">
+    <h2>4 · 雇主口碑 <span class="tag">{口碑标签}</span></h2>
+    <p>综合{平台+样本量+综合分}的评价，口碑呈「{总结语}」。</p>
+    <div class="grid cols-2">
+      <div>
+        <h3 style="color:var(--good)">✅ 正面评价（{来源人群}）</h3>
+        <ul><li>{正面1}</li><li>{正面2}</li><li>{正面3}</li></ul>
+      </div>
+      <div>
+        <h3 style="color:var(--bad)">⚠️ 负面评价（高频关键词）</h3>
+        <ul><li>{负面1}</li><li>{负面2}</li><li>{负面3}</li></ul>
+      </div>
+    </div>
+    <p class="refs">代表性来源：{列出平台+标题}（链接见文末）。</p>
+  </div>
+
+  <!-- 板块6 稳定性 -->
+  <div class="card" id="s5">
+    <h2>5 · 稳定性分析 <span class="tag">{稳定性标签}</span></h2>
+    <h3>业务稳定性：{评级}</h3>
+    <ul><li>{业务稳定要点}</li></ul>
+    <h3>团队稳定性：{评级}</h3>
+    <table>
+      <tr><th>时点</th><th>员工总数</th><th>变化</th></tr>
+      <tr><td>{时点1}</td><td>{人数}</td><td>—</td></tr>
+      <tr><td>{时点2}</td><td>{人数}</td><td class="bad">{变化}</td></tr>
+    </table>
+    <ul><li>{裁员/组织变动要点}</li></ul>
+    <div class="note"><b>提醒：</b>{offer 阶段须书面确认的条款}</div>
+  </div>
+
+  <!-- 板块7 晋升机会 -->
+  <div class="card" id="s6">
+    <h2>6 · 晋升机会 <span class="tag">{晋升标签}</span></h2>
+    <ul>
+      <li><b>机制层面</b>：{双通道/导师制/内部晋升比例}</li>
+      <li><b>兑现程度</b>：{哪些岗位快/慢}</li>
+      <li><b>天花板</b>：{股权/接班/管理层稳定}</li>
+      <li><b>现实约束</b>：{减员/名额收缩等}</li>
+    </ul>
+  </div>
+
+  <!-- 板块8 薪资待遇 -->
+  <div class="card" id="s7">
+    <h2>7 · 薪资待遇 <span class="tag">{薪资标签}</span></h2>
+    <table>
+      <tr><th>岗位/层级</th><th>参考薪资</th><th>来源口径</th></tr>
+      <tr><td>{岗位1}</td><td><b>{薪资}</b></td><td>{来源}</td></tr>
+      <tr><td>{岗位2}</td><td><b>{薪资}</b></td><td>{来源}</td></tr>
+      <tr><td>{岗位3}</td><td><b>{薪资}</b></td><td>{来源}</td></tr>
+    </table>
+    <ul>
+      <li><b>亮点福利</b>：{福利}</li>
+      <li><b>注意落差</b>：{校招高薪 vs 基层低薪}</li>
+      <li><b>薪资与房价</b>：{城市能级关系}</li>
+    </ul>
+  </div>
+
+  <!-- 板块9 工作地点 -->
+  <div class="card" id="s8">
+    <h2>8 · 工作地点 <span class="tag">{地点标签}</span></h2>
+    <ul>
+      <li><b>总部/研发</b>：{地点}</li>
+      <li><b>制造/办公基地</b>：{城市列表}</li>
+      <li><b>评价</b>：{城市能级/生活配套/驻外情况}</li>
+    </ul>
+  </div>
+
+  <!-- 板块10 行业趋势 -->
+  <div class="card" id="s9">
+    <h2>9 · 行业趋势 <span class="tag">{趋势标签}</span></h2>
+    <ul>
+      <li><b>大盘</b>：{行业增速/存量}</li>
+      <li><b>竞争/成本</b>：{价格战/原材料/新势力}</li>
+      <li><b>结构性机会</b>：{新方向}</li>
+      <li><b>对求职者的行业含义</b>：{职业溢价判断}</li>
+    </ul>
+  </div>
+
+  <!-- 板块11 综合评分 -->
+  <div class="card" id="s10">
+    <h2>10 · 综合评分 <span class="tag">求职维度</span></h2>
+    <div class="score-row"><div class="label">业务稳定性</div><div class="bar"><i style="width:{X}%;background:#d97706"></i></div><div class="num">{评级} · {X}/10</div></div>
+    <div class="score-row"><div class="label">团队稳定性</div><div class="bar"><i style="width:{X}%;background:#dc2626"></i></div><div class="num">{评级} · {X}/10</div></div>
+    <div class="score-row"><div class="label">晋升机会</div><div class="bar"><i style="width:{X}%;background:#2f7fc1"></i></div><div class="num">{评级} · {X}/10</div></div>
+    <div class="score-row"><div class="label">薪资待遇</div><div class="bar"><i style="width:{X}%;background:#2f7fc1"></i></div><div class="num">{评级} · {X}/10</div></div>
+    <div class="score-row"><div class="label">工作地点</div><div class="bar"><i style="width:{X}%;background:#16a34a"></i></div><div class="num">{评级} · {X}/10</div></div>
+    <div class="score-row"><div class="label">行业趋势</div><div class="bar"><i style="width:{X}%;background:#d97706"></i></div><div class="num">{评级} · {X}/10</div></div>
+    <div class="score-row"><div class="label">综合吸引力</div><div class="bar"><i style="width:{X}%;background:#0f4c81"></i></div><div class="num">{评级} · {X}/10</div></div>
+    <p class="refs" style="margin-top:12px;">说明：评分基于公开数据与口碑样本的定性综合，非精确量化；不同岗位差异很大，请结合自身岗位加权。</p>
+  </div>
+
+  <!-- 板块12 求职建议 -->
+  <div class="card" id="s11">
+    <h2>11 · 求职建议 <span class="tag">分岗位决策</span></h2>
+    <h3>🟢 相对可以考虑</h3>
+    <ul><li>{岗位 + 理由 + 前提}</li></ul>
+    <h3>🟡 谨慎权衡</h3>
+    <ul><li>{岗位 + 权衡点}</li></ul>
+    <h3>🔴 需要三思</h3>
+    <ul><li>{画像/场景 + 风险}</li></ul>
+    <div class="note"><b>面试/谈 offer 必问清单：</b>① 定岗主体？② 试用期/转正/五险一金书面化？③ 基础工资 vs 绩效/加班占比？④ 加班是否有偿？⑤ 部门近一年是否裁员？⑥ 晋升标准与最近调薪时间？</div>
+  </div>
+
+  <!-- 板块13 数源链接 -->
+  <div class="card" id="s12">
+    <h2>12 · 案例与数源链接 <span class="tag">可追溯</span></h2>
+    <div class="refs">
+      <p><b>【经营/财务类】</b></p>
+      <ol><li>{媒体名《标题》：<a href="{url}">域名</a>}</li></ol>
+      <p><b>【专利/风险事件类】</b></p>
+      <ol start="{n}"><li>{...}</li></ol>
+      <p><b>【雇主口碑类】</b></p>
+      <ol start="{n}"><li>{...}</li></ol>
+      <p><b>【行业趋势类】</b></p>
+      <ol start="{n}"><li>{...}</li></ol>
+    </div>
+  </div>
+
+  <div class="foot">本报告由公开信息整理生成 · 数据截至 {YYYY 年 M 月 D 日} · 本报告仅作为求职参考信息，不构成投资或入职建议</div>
+</div>
+
+</body>
+</html>
